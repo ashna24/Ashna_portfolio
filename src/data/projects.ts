@@ -1,11 +1,5 @@
 import type { Project } from "@/types";
 
-/**
- * Central project data. Everything on the Projects section comes from here.
- * - Leave `problem`, `solution`, `results` as null (or arrays empty) to hide them until verified.
- * - Add real repository / demo URLs to `github.url` and `demo.url`. A null url shows a disabled button.
- * Only facts from my resume are filled in. Do not add metrics that haven't been measured.
- */
 export const projects: Project[] = [
   {
     id: "lex",
@@ -32,6 +26,7 @@ export const projects: Project[] = [
     results: ["Validated with 36+ automated tests (pytest)."],
     github: { url: null, label: "GitHub repository" },
     demo: { url: null, label: "Live demonstration" },
+    note: "Source code and demonstration temporarily withheld pending academic assessment.",
   },
   {
     id: "alrahim",
@@ -108,7 +103,7 @@ export const projects: Project[] = [
       "A similarity threshold reroutes low-confidence questions to a fallback response before they reach the language model, reducing hallucinated answers.",
     ],
     results: [],
-    github: { url: null, label: "GitHub repository" },
+    github: { url: "https://github.com/ashna24/Student-Assistant-RAG-chatbot", label: "GitHub repository" },
     demo: { url: null, label: "Live demonstration" },
   },
 ];

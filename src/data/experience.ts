@@ -1,9 +1,5 @@
 import type { ExperienceItem } from "@/types";
 
-/**
- * Experience entries. Dates are intentionally left out for now. Add `dates: "..."`
- * to an entry and render it in the Experience component when you've confirmed them.
- */
 export const experience: ExperienceItem[] = [
   {
     id: "al-rahim",
@@ -31,7 +27,8 @@ export const experience: ExperienceItem[] = [
     organisation: "VisaBridge Global",
     summary: "Website for an immigration consultancy firm.",
     points: [
-      "Designed and launched a live business website (visabridge.live) for an immigration consultancy firm, establishing its first online presence using Google AI Studio.",
+      "Designed and launched a live business website for an immigration consultancy firm, establishing its first online presence using Google AI Studio.",
     ],
+    website: "https://visabridge.live/",
   },
 ];

@@ -21,6 +21,7 @@ export interface Project {
   results: string[];
   github: ProjectLink;
   demo: ProjectLink;
+  note?: string;
 }
 
 export interface Skill {
@@ -42,8 +43,8 @@ export interface ExperienceItem {
   organisation: string;
   summary: string;
   points: string[];
-  /** Optional. Intentionally not shown right now. */
   dates?: string;
+  website?: string;
 }
 
 export interface Education {
