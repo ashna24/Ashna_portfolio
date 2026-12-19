@@ -2,6 +2,27 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    id: "enterprise",
+    name: "Enterprise Business Process Automation",
+    category: "Professional Project | AI Engineering Internship",
+    summary:
+      "During my internship at Al Rahim Group, I built n8n workflows for task assignment, progress tracking and project reporting. A Gemini agent extracted tasks from project PDFs and suggested employees based on their skills and availability.",
+    technologies: ["n8n", "JavaScript", "PostgreSQL", "Gmail API", "Gemini API", "AI agents"],
+    visual: "workflow",
+    problem: null,
+    solution:
+      "Managers could approve or reject proposed assignments through Gmail. Only approved assignments appeared on the project dashboard.",
+    architecture: [],
+    implementation: [
+      "Scheduled daily update reminders, weekly project reports and deadline checks, with duplicate reminders suppressed.",
+    ],
+    results: [
+      "Tested five scenarios covering approvals, rejections, reminders and missing responses.",
+    ],
+    github: { url: null, label: "" },
+    demo: { url: null, label: "" },
+  },
+  {
     id: "lex",
     name: "Lex: AI Legal Document Analyser",
     category: "Natural Language Processing | Generative AI",
@@ -25,35 +46,8 @@ export const projects: Project[] = [
     ],
     results: ["Validated with 36+ automated tests (pytest)."],
     github: { url: null, label: "GitHub repository" },
-    demo: { url: null, label: "Live demonstration" },
-    note: "Source code and demonstration temporarily withheld pending academic assessment.",
-  },
-  {
-    id: "alrahim",
-    name: "AI Project Management Automation for Al Rahim Group",
-    category: "AI Engineering | Workflow Automation",
-    summary:
-      "An AI-powered project management automation system that extracts tasks from project documents, generates assignments based on employee skills and availability, and incorporates manager approval workflows.",
-    technologies: ["n8n", "PostgreSQL", "Gemini API", "AI agents", "Gmail integration"],
-    visual: "workflow",
-    problem: null,
-    solution:
-      "Automates the project management dashboard: project documents become tasks, tasks are matched to employees, and managers approve or reject before anything is submitted.",
-    architecture: [
-      "Document intake (project PDFs)",
-      "AI task extraction (Gemini agent)",
-      "Employee matching by skills and availability",
-      "Manager approval over Gmail (human-in-the-loop)",
-      "Task assignment on the dashboard",
-    ],
-    implementation: [
-      "Automated daily update reminders, weekly project reports and deadline monitoring using n8n and PostgreSQL, with duplicate-reminder prevention.",
-    ],
-    results: [
-      "Tested across five scenarios, including approvals, rejections, reminders and non-responses.",
-    ],
-    github: { url: null, label: "GitHub repository" },
-    demo: { url: null, label: "Live demonstration" },
+    demo: { url: "https://youtu.be/kMNnJH_47DE", label: "Watch Demo" },
+    note: "Source code temporarily withheld pending academic assessment.",
   },
   {
     id: "whatsapp",

@@ -29,7 +29,7 @@ export const checkpoints: Checkpoint[] = [
     number: "02",
     title: "PROJECTS",
     label: "EXPERIMENTS IN INTELLIGENCE",
-    blurb: "Four projects: legal document analysis, workflow automation, a WhatsApp assistant and a RAG study assistant.",
+    blurb: "Four projects covering business process automation, legal document analysis, a WhatsApp assistant and a RAG study assistant.",
     target: "projects",
     scroll: 0.3,
   },

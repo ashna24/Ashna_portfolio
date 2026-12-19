@@ -1,3 +1,5 @@
+import WorkflowExplorer from "./WorkflowExplorer";
+import LexDemo from "./LexDemo";
 import { ArrowRight } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import Section from "@/components/ui/Section";
@@ -20,6 +22,10 @@ function LinkButton({ link }: { link: ProjectLink }) {
   );
 }
 
+function usesWideLayout(id: string) {
+  return id === "enterprise" || id === "rag";
+}
+
 export default function Projects() {
   return (
     <Section
@@ -30,13 +36,13 @@ export default function Projects() {
     >
       <div className="grid gap-6 lg:grid-cols-2">
         {projects.map((p, i) => (
-          <Reveal key={p.id} delay={(i % 2) * 0.1}>
-            <article className="glass flex h-full flex-col p-7">
+          <Reveal key={p.id} className={usesWideLayout(p.id) ? "lg:col-span-2" : undefined} delay={i % 2 ? 0 : 0.1}>
+            <article className={usesWideLayout(p.id) ? "glass p-4 sm:p-8" : "glass flex h-full flex-col p-7"}>
               <p className="eyebrow text-[0.68rem]!">
                 {p.category}
               </p>
 
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight">
+              <h3 className={`mt-3 text-2xl font-semibold tracking-tight ${usesWideLayout(p.id) ? "md:text-4xl" : ""}`}>
                 {p.name}
               </h3>
 
@@ -54,6 +60,8 @@ export default function Projects() {
                   </li>
                 ))}
               </ul>
+
+              {p.id === "enterprise" && <WorkflowExplorer />}
 
               {p.solution && (
                 <p className="mt-5 text-sm leading-relaxed text-muted">
@@ -102,10 +110,12 @@ export default function Projects() {
                 </div>
               )}
 
-              {/* GitHub link */}
-              {p.github.url && (
-                <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-6">
+              {(p.github.url || p.demo.url) && (
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
                   <LinkButton link={p.github} />
+                  {p.id === "lex" && p.demo.url && (
+                    <LexDemo url={p.demo.url} label={p.demo.label} />
+                  )}
                 </div>
               )}
             </article>
